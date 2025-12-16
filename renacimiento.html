@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Renacimiento de Nintendo (1985)</title>
+
+  <!-- Fuente Orbitron -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron&display=swap" rel="stylesheet">
+
+  <style>
+    /* RESET + FUENTE */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Orbitron", "Trebuchet MS", sans-serif;
+    }
+
+    body {
+      background: #050505;
+      color: #ffffff;
+      line-height: 1.6;
+      cursor: crosshair;
+      padding: 20px;
+    }
+
+    /* Scroll RGB */
+    body::-webkit-scrollbar {
+      width: 10px;
+    }
+    body::-webkit-scrollbar-thumb {
+      background: linear-gradient(#00b4ff, #8a2be2);
+      border-radius: 10px;
+    }
+
+    /* HEADER GLITCH */
+    header {
+      background: linear-gradient(90deg, #001f3d, #00b4ff, #8a2be2);
+      padding: 35px;
+      text-align: center;
+      box-shadow: 0 0 25px #00b4ff;
+      margin-bottom: 30px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .glitch {
+      font-size: 2.4rem;
+      position: relative;
+      text-transform: uppercase;
+      color: #ffffff;
+    }
+
+    .glitch::before,
+    .glitch::after {
+      content: attr(data-text);
+      position: absolute;
+      left: 0;
+      width: 100%;
+      background: transparent;
+      overflow: hidden;
+    }
+
+    .glitch::before {
+      top: -2px;
+      text-shadow: -2px 0 #00b4ff;
+      animation: glitchTop 1.5s infinite linear alternate-reverse;
+    }
+
+    .glitch::after {
+      top: 2px;
+      text-shadow: -2px 0 #8a2be2;
+      animation: glitchBottom 1.2s infinite linear alternate-reverse;
+    }
+
+    @keyframes glitchTop {
+      0% { clip-path: inset(0 0 80% 0); }
+      50% { clip-path: inset(0 0 20% 0); }
+      100% { clip-path: inset(0 0 60% 0); }
+    }
+
+    @keyframes glitchBottom {
+      0% { clip-path: inset(40% 0 0 0); }
+      50% { clip-path: inset(70% 0 0 0); }
+      100% { clip-path: inset(30% 0 0 0); }
+    }
+
+    .era {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 25px;
+      border-radius: 12px;
+      max-width: 800px;
+      margin: auto;
+      text-align: center;
+      box-shadow: 0 0 20px #00b4ff;
+    }
+
+    img {
+      width: 100%;
+      margin-top: 20px;
+      border-radius: 12px;
+      box-shadow: 0 0 20px #8a2be2;
+    }
+
+    a {
+      color: #00b4ff;
+      display: block;
+      margin: 25px auto;
+      text-align: center;
+      font-weight: bold;
+      font-size: 18px;
+      text-decoration: none;
+    }
+
+    a:hover {
+      color: #8a2be2;
+    }
+  </style>
+</head>
+
+<body>
+
+  <a href="index.html">⬅ Volver al Inicio</a>
+
+  <header>
+    <h1 class="glitch" data-text="Renacimiento de Nintendo (1985)">
+       Renacimiento de Nintendo (1985)
+    </h1>
+  </header>
+
+  <div class="era">
+    <p>
+      La <b>NES</b> rescató la industria después de la crisis del 83 con juegos de alta
+      calidad como <b>Super Mario Bros</b> y <b>The Legend of Zelda</b>, marcando el inicio
+      de una nueva era dorada.
+    </p>
+
+    <img src="https://i.pinimg.com/originals/5e/6a/18/5e6a18c38ab110cb4c0c14b49d3848a9.jpg"
+         alt="Nintendo Entertainment System">
+  </div>
+
+</body>
+</html>

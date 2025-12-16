@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Historia de los Videojuegos</title>
+
+  <style>
+    /* ================================
+          ESTILO GENERAL GAMER RGB
+    ==================================*/
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Orbitron", "Trebuchet MS", sans-serif;
+    }
+
+    body {
+      background: #050505;
+      color: #ffffff;
+      line-height: 1.6;
+      cursor: crosshair;
+    }
+
+    /* Scroll */
+    body::-webkit-scrollbar {
+      width: 10px;
+    }
+    body::-webkit-scrollbar-thumb {
+      background: linear-gradient(#ff00ff, #00ffff);
+      border-radius: 10px;
+    }
+
+    /* HEADER GLITCH */
+    header {
+      background: linear-gradient(90deg, #4e00c9, #8a2be2, #ff00ff);
+      padding: 35px;
+      text-align: center;
+      color: #fff;
+      box-shadow: 0 0 25px #ff00ff;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header h1 {
+      font-size: 3.5rem;
+      letter-spacing: 2px;
+      text-shadow: 0 0 10px #ff00ff;
+      animation: glitch 1.5s infinite;
+    }
+
+    @keyframes glitch {
+      0% { text-shadow: 2px 0 red, -2px 0 cyan; }
+      20% { text-shadow: -2px 0 green, 2px 0 magenta; }
+      40% { text-shadow: 2px 0 yellow, -2px 0 blue; }
+      60% { text-shadow: -2px 0 red, 2px 0 cyan; }
+      100% { text-shadow: 2px 0 red, -2px 0 cyan; }
+    }
+
+    /* MENÚ */
+    nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      padding: 20px 0;
+      background: #0f0f0f;
+      border-bottom: 3px solid #ff00ff;
+      box-shadow: 0 0 15px #8a2be2;
+    }
+
+    nav a {
+      color: #ff66ff;
+      text-decoration: none;
+      font-weight: bold;
+      letter-spacing: 1px;
+      padding: 8px 12px;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #ffffff;
+      text-shadow: 0 0 15px #ff00ff;
+      transform: scale(1.1);
+    }
+
+    /* CONTENEDOR */
+    .contenedor {
+      width: 90%;
+      max-width: 1100px;
+      margin: auto;
+      padding: 40px 0;
+    }
+
+    /* SECCIONES RGB */
+    section {
+      margin-bottom: 60px;
+      background: #131313;
+      padding: 30px;
+      border-radius: 12px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 0 25px #4e00c9b7;
+    }
+
+    section::before {
+      content: "";
+      position: absolute;
+      top: -2px;
+      left: -2px;
+      right: -2px;
+      bottom: -2px;
+      background: linear-gradient(90deg, #ff00ff, #00eaff, #8a2be2, #ff00ff);
+      background-size: 300%;
+      animation: rgbMove 6s linear infinite;
+      border-radius: 15px;
+      z-index: -1;
+    }
+
+    @keyframes rgbMove {
+      0% { background-position: 0%; }
+      100% { background-position: 300%; }
+    }
+
+    section h2 {
+      color: #ff66ff;
+      margin-bottom: 20px;
+      font-size: 2rem;
+      text-shadow: 0 0 10px #ff00ff;
+    }
+
+    /* GALERÍA DE 3 IMÁGENES */
+    .galeria {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .galeria img {
+      width: 100%;
+      border-radius: 12px;
+      box-shadow: 0 0 20px #ff00ff;
+      transition: 0.3s;
+    }
+
+    .galeria img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 25px #00eaff;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      background: #0c0c0c;
+      color: #bbb;
+      border-top: 3px solid #ff00ff;
+      box-shadow: 0 -5px 20px #8a2be2;
+    }
+
+    @media (max-width: 768px) {
+      .galeria { grid-template-columns: 1fr; }
+      header h1 { font-size: 2.4rem; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ==============================
+            PÁGINA DE INICIO
+    ===============================-->
+  <header id="inicio">
+    <h1>Historia de los Videojuegos</h1>
+    <p>Desde los píxeles hasta la realidad virtual</p>
+  </header>
+
+  <!-- MENÚ PRINCIPAL -->
+  <nav>
+    <a href="#inicio">Inicio</a>
+    <a href="origenes.html">Orígenes</a>
+    <a href="arcades.html">Arcades</a>
+    <a href="hogar.html">Hogar</a>
+    <a href="crisis.html">Crisis 83</a>
+    <a href="renacimiento.html">Renacimiento 85</a>
+    <a href="consolas90.html">Consolas 90</a>
+    <a href="3d.html">3D</a>
+    <a href="online.html">Online</a>
+    <a href="moderna.html">Moderna</a>
+    <a href="futuro.html">Futuro</a>
+  </nav>
+
+  <div class="contenedor">
+
+    <!-- -------------------------
+          1. ¿QUÉ SON LOS VIDEOJUEGOS?
+    --------------------------- -->
+    <section>
+      <h2>¿Qué son los videojuegos?</h2>
+      <p>
+        Los videojuegos son experiencias interactivas digitales donde el jugador participa en acciones dentro de un mundo virtual. 
+        Combinan gráficos, sonido, reglas y objetivos, permitiendo entretenimiento, aprendizaje y expresión artística.  
+      </p>
+
+      <div class="galeria">
+        <img src="https://www.valenciaadicciones.es/wp-content/uploads/adiccion-videojuegos-aumenta-768x432.jpg">
+        <img src="https://blog.erikstore.com/wp-content/uploads/2024/08/Juegos-mas-vendidos-de-la-historia-1080x675.webp">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTN5qxhRjhAjbVXlYU9HgJBFapnjZPxPQgSaQ&s">
+      </div>
+    </section>
+
+    <!-- -------------------------
+          2. CONSOLAS MÁS FAMOSAS
+    --------------------------- -->
+    <section>
+      <h2>Consolas Más Famosas</h2>
+      <p>
+        A lo largo de la historia, varias consolas han marcado generaciones: Nintendo, PlayStation, Xbox, Sega y más.
+      </p>
+
+      <div class="galeria">
+        <img src="https://media.wired.com/photos/59849154ca110e53e806cef1/1:1/w_1443,h_1443,c_limit/nintendo-switch2_HP.jpg">
+        <img src="https://titan.com.pa/cdn/shop/files/electronica-consolas_10994592_1.jpg?v=1723484481&width=416">
+        <img src="https://gshoppty.com/cdn/shop/products/XboxSeriesXde1TBCompleteEdition.jpg?v=1673668029">
+      </div>
+    </section>
+
+    <!-- -------------------------
+          3. EMPRESAS MÁS IMPORTANTES
+    --------------------------- -->
+    <section>
+      <h2>Empresas Importantes en la Industria</h2>
+      <p>
+        Gigantes como Nintendo, Sony, Microsoft, Sega y otras compañías han impulsado la evolución tecnológica y creativa de los videojuegos.
+      </p>
+
+      <div class="galeria">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/0/0d/Nintendo.svg">
+        <img src="https://st2.depositphotos.com/3808411/5491/i/450/depositphotos_54916387-stock-photo-sony-logo-nef.jpg">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRP1hD6upXxAAu5Kv_4yY5tbusFBmaUT5bCKg&s">
+    </div>
+    </section>
+
+  </div>
+
+  <footer>
+    © 2025 Historia Gamer – Ruth González, Oscarelys González, Anyi Pérez, Leonardo Navas 11F
+  </footer>
+
+</body>
+</html>

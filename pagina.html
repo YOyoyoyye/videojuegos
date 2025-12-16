@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Colegio José Antonio Remón Cantera</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: "Times New Roman", serif;
+            background: linear-gradient(#AEE6FF, #7CCBFF, #4FB2FF);
+            display: flex;
+        }
+
+        /* MENÚ LATERAL */
+        .sidebar {
+            width: 260px;
+            background: linear-gradient(#003B6F, #005A9E);
+            padding-top: 40px;
+            height: 100vh;
+            color: white;
+            box-shadow: 3px 0 10px rgba(0,0,0,0.3);
+            position: fixed;
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 26px;
+            text-shadow: 2px 2px 4px black;
+        }
+
+        .menu-btn {
+            width: 100%;
+            background: transparent;
+            color: white;
+            border: none;
+            padding: 15px;
+            font-size: 18px;
+            text-align: left;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .menu-btn:hover, .menu-btn.active {
+            background: rgba(255,255,255,0.2);
+        }
+
+        /* SUBMENÚ */
+        .submenu {
+            display: none;
+            background: rgba(255,255,255,0.1);
+        }
+
+        .submenu button {
+            padding-left: 40px;
+            font-size: 16px;
+        }
+
+        .submenu button:hover {
+            background: rgba(255,255,255,0.25);
+        }
+
+        /* CONTENIDO PRINCIPAL */
+        .content-area {
+            margin-left: 260px;
+            padding: 20px;
+            width: calc(100% - 260px);
+        }
+
+        /* HEADER CON IMAGEN BORROSA */
+        header {
+            position: relative;
+            height: 220px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            border-radius: 0 0 15px 15px;
+        }
+
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSyA3SePrUtS3dtRSuJ6utCOrhiUrEc9bNWo1LpCF3EOA&s'); /* ← CAMBIA ESTO */
+            background-size: cover;
+            background-position: center;
+            filter: blur(4px) brightness(0.6);
+            z-index: 1;
+        }
+
+        header h1 {
+            position: relative;
+            z-index: 2;
+            color: white;
+            font-size: 45px;
+            text-shadow: 0 4px 10px black;
+        }
+
+        .section {
+            background-color: white;
+            width: 90%;
+            margin: 30px auto;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.25);
+            border: 3px solid #0094FF;
+        }
+
+        .tab-content {
+            display: none;
+            font-size: 19px;
+            line-height: 1.7;
+            color: #003B6F;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .legend {
+            margin-top: 35px;
+            background: linear-gradient(#006FBB,#0094FF);
+            color:white;
+            padding:20px;
+            border-radius:12px;
+            font-size:20px;
+            line-height:1.7;
+            box-shadow:0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        /* GALERÍA */
+        .gallery {
+            margin-top: 25px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 180px;
+            border-radius: 10px;
+            object-fit: cover;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            transition: 0.3s;
+        }
+
+        .gallery img:hover {
+            transform: scale(1.05);
+        }
+
+        footer {
+            background: #003B6F;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 18px;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- MENÚ LATERAL -->
+<div class="sidebar">
+    <h2>Menú</h2>
+
+    <button class="menu-btn active" onclick="mostrarPestania('mision', this)">Misión</button>
+    <button class="menu-btn" onclick="mostrarPestania('vision', this)">Visión</button>
+    <button class="menu-btn" onclick="mostrarPestania('historia', this)">Historia</button>
+    <button class="menu-btn" onclick="mostrarPestania('himno', this)">Himno</button>
+    <button class="menu-btn" onclick="mostrarPestania('ubicacion', this)">Ubicación</button>
+
+    <button class="menu-btn" onclick="toggleSubmenu()">Bachilleratos ▼</button>
+
+    <div class="submenu" id="submenuBachiller">
+        <button class="menu-btn" onclick="mostrarPestania('letras', this)">Letras con Idiomas</button>
+        <button class="menu-btn" onclick="mostrarPestania('ciencias', this)">Ciencias</button>
+        <button class="menu-btn" onclick="mostrarPestania('informatica', this)">Ciencias con Informática</button>
+        <button class="menu-btn" onclick="mostrarPestania('fisica', this)">Educación Física</button>
+    </div>
+</div>
+
+<div class="content-area">
+
+<header>
+    <h1>Colegio José Antonio Remón Cantera</h1>
+</header>
+
+<section class="section">
+
+    <!-- MISIÓN -->
+    <div id="mision" class="tab-content active">
+        <h2>Misión</h2>
+
+        <img src="https://talentozeus.com/hs-fs/hubfs/Imported_Blog_Media/importancia%20la%20misi%C3%B3n%20y%20visi%C3%B3n%20de%20una%20empresa-4.jpg?width=658&height=439&name=importancia%20la%20misi%C3%B3n%20y%20visi%C3%B3n%20de%20una%20empresa-4.jpg" 
+             style="width:100%;max-width:500px;border-radius:10px;margin:20px auto;display:block;">
+
+        <p>
+            El Colegio José Antonio Remón Cantera se erige como una comunidad reflexiva y crítica, fundada en los fines, propósitos y objetivos de la educación nacional, que le permiten brindar educación a nivel de Premedia y Media a la juventud panameña, como un servicio de apoyo al desarrollo integral de los estudiantes y la comunidad en general, con calidad y pertinencia educativa.
+        </p>
+    </div>
+
+    <!-- VISIÓN -->
+    <div id="vision" class="tab-content">
+        <h2>Visión</h2>
+
+        <img src="https://cdn.etechgs.com/newetech2023/wp-content/uploads/2014/09/vision-what-is-it-why-does-it-matter-1.jpg" 
+             style="width:100%;max-width:500px;border-radius:10px;margin:20px auto;display:block;">
+
+        <p>
+            El Colegio José Antonio Remón Cantera busca constituirse en un centro educativo de Educación Premedia y Media académica de calidad con planes de estudio y currículo, basado en el enfoque educativo de competencias científicas y tecnológicas, con el compromiso de formar personas que asuman actitudes y valores fundamentales que les permita una participación proactiva y creativa en el ámbito personal y social.
+        </p>
+    </div>
+
+<div id="historia" class="tab-content">
+    <h2>Historia del Colegio</h2>
+    <img src="https://www.prensa.com/resizer/v2/7SQTLD3SZBHUXEWKTPLJMFTGUM.jpg?auth=ca4d6299874cee5ecde4197e6770b300c05d2a36a0221117c23c560dc5525aff&width=1200" 
+         style="width:100%;max-width:500px;border-radius:10px;margin:20px auto;display:block;">
+    <p>
+        El Colegio José Antonio Remón Cantera fue fundado en 1971 por decreto presidencial como un centro de educación secundaria para la juventud panameña. A lo largo de los años, el colegio ha sido un referente de calidad educativa, formando a miles de jóvenes en un ambiente de disciplina y excelencia.
+
+Al colegio le fue asignado oficialmente el nombre de Colegio José Antonio Remón Cantera, “en honor a la memoria de este ilustre presidente”, que gobernó entre los años 1952 a 1955, pues a partir de su muerte y dado que en su gestión fue inaugurado el edificio moderno que albergaría al Liceo de Señorita, a este centro educativo extraoficialmente se le denominaba con su nombre. <br>
+
+La iniciativa para construir un nuevo edificio para el Liceo de Señoritas fue del presidente Arnulfo Arias Madrid, en 1951 y en terrenos nacionales ubicados en Paitilla. El edificio fue inaugurado con la bendición de monseñor Francisco Beckman, por el ministro de Educación, Víctor C. Urrutia, el 11 de junio de 1954. <br>
+
+En 1971, la primera administración del Colegio José Antonio Remón Cantera estuvo a cargo de la doctora Amada Estrella Pérez de Zardón, a la cual le sucedieron desde marzo de este año la profesora Ángela María Ch. de Zambrano, Roberto Sandoval, entre otros destacados docentes. En 1977, asume la dirección del plantel el profesor Constantino Arosemena H., el cual estuvo al frente de la administración desde 1977 a 1995. Durante su administración fueron incorporados los bachilleratos en Ciencias y en Letras. La primera promoción de bachilleres ocurrió en el año 1977. <br>
+
+En el año 1996 el bachillerato en Ciencias fue transformado a Bachillerato en Ciencias con Instrumentación en Informática, con el cual la matrícula del Colegio experimentó un aumento significativo, por lo atractivo de la nueva modalidad que incorporaba en centros educativos oficiales la enseñanza de las tecnologías de la información y comunicación y el Colegio uno de los primeros en ofrecer esta modalidad. Para el año escolar 2007, el plantel acogió la transformación curricular de este bachillerato con la denominación de Bachillerato en Ciencias con Énfasis en Informática, que ampliaba y profundizaba en la formación del área tecnológico-informática. Este año también fue incorporado el Bachillerato en Letras con Énfasis en Idiomas, con el objetivo de ofertar una bachillerato que contribuyera a la formación de estudiantes bilingües. <br>
+
+Hoy el Colegio ofrece estudios de Educación Básica General a nivel de Premedia y de Educación Media en las modalidades de Bachillerato en Ciencias, Bachillerato en Ciencias con Énfasis en Informática, Bachillerato en Letras con Énfasis en Idiomas y desde el año escolar 2020 el Bachillerato en Educación Física-Deporte y Salud Integral, oferta curricular innovadora en el sistema educativo nacional orientada hacia el desarrollo de competencias deportivas, recreativas y de salud integral. <br>
+
+En la actualidad, el director titular es el profesor Luis A. Mosquera A., quien comparte las actividades administrativas y técnico docentes con los profesores, Mgtr. Nilka Luna y Mgtr. Jorge Isaac Pérez Torres, subdirectores Técnico Docente titulares. La misión del colegio está sintetizada en el lema “Saber y dignidad”, plasmado en el estandarte del Colegio ideado por el profesor Pablo Alberto Sumán Carrillo y en la letra del Himno del Colegio, escrita por la insigne poetisa Hersilia Ramos de Argote con arreglo música de la música Silvia T. de Carreyó. <br>
+
+El proceso de aprendizaje está guiado por profesores especialistas en sus áreas académicas, que con vocación y profesionalismo cumplen sus funciones docentes, con la colaboración del personal administrativo y directivo.<br>
+
+El colegio cuenta con las facilidades indispensables para brindar una educación científico-humanística en las diversas áreas curriculares que conforman los planes de estudios, como aula de audiovisuales, laboratorios de Ciencias Naturales y Tecnologías de la Información y Comunicación, gimnasio, auditorio, entre otras.<br>
+
+Los estudiantes en los últimos años han tenido un destacado desempeño en las presentaciones de la Banda de Música, batallón masculino y femenino, equipos deportivos, entre otras actividades extracurriculares, en que los remonistas han participado con mucho entusiasmo y dedicación.<br>
+
+Estos logros de los estudiantes remonistas evocan las extraordinarias jornadas deportivas en que el equipo de baloncesto del plantel, que en su momento llegó a contar con destacadas figuras del equipo nacional, terminaban victoriosos y de los cual da fe el sinnúmero de trofeos deportivos que orgullosamente son exhibidos como recuerdo y acicate para los estudiantes, que continúan dignamente representando al centro educativo en las diversas actividades enunciadas.<br>
+
+En el 2023, el Colegio celebra su LII aniversario de fundación como centro educativo, periodo en el cual ha venido cumpliendo con la misión para la cual fue creado y la cual, con visión renovada, busca seguir realizando cual “vivero fecundo” en que son cultivados los talentos de la juventud panameña, que orgullosamente conforma la familia Remonista.<br>
+
+Una aspiración de la comunidad educativa escolar del JARC es la construcción del nuevo edificio, proyecto por el cual se ha venido trabajando y luchando incansablemente desde el año 2015, a fin de seguir garantizando la calidad de la educación que ofrecemos, la seguridad a la integridad física y salud socioemocional de todo el personal educando, docente y administrativo.
+
+    </p>
+</div>
+
+    <!-- HIMNO -->
+    <div id="himno" class="tab-content" style="text-align:center;">
+        <h2>Himno del Colegio</h2>
+
+        <h3>Coro</h3>
+        <p>Juventud remonista, adelante<br>
+con tu brío, tu fe y tu ideal...<br>
+Hay un mundo de luz a tu alcance<br>
+que tu esfuerzo podrá conquistar.</p>
+
+        <h3>Estrofas</h3>
+        <p>Con férvido impulso que irradia<br>
+de su nombre, que es inspiración,<br>
+nuestro amado Colegio se afana<br>
+en patriótica y noble labor.<br>
+
+En sus aulas - viveros fecundos<br>
+con el lema: "Saber, dignidad",<br>
+buscaremos los múltiples rumbos<br>
+de la ciencia, el amor y la paz.</p>
+
+        <div style="margin-top:25px;display:flex;justify-content:center;gap:20px;flex-wrap:wrap;">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS9-xRbdlbrwBzTZYWiroG1TbbtDq4aL1beJA&s" 
+                 style="width:350px;height:250px;border-radius:10px;">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ7SdCAGu3xl7NlFbct1ilLKVVUI-_ljBFHzg&s" 
+                 style="width:350px;height:250px;border-radius:10px;">
+        </div>
+    </div>
+
+    <!-- UBICACIÓN -->
+    <div id="ubicacion" class="tab-content">
+    <h2>Ubicación</h2>
+
+    <p>
+        El Colegio José Antonio Remón Cantera está ubicado en la Vía Israel, área de Paitilla.
+    </p>
+
+    <p><strong>Dirección:</strong> Vía Israel, Paitilla, San Francisco, Ciudad de Panamá.</p>
+    <p><strong>Referencia:</strong> Cerca de Multiplaza.</p>
+    <p><strong>Contacto:</strong> (507) 263-9448</p>
+
+    <h3>Mapa</h3>
+
+    <!-- Google Maps Embed con coordenadas -->
+    <iframe 
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3930.045098159956!2d-79.51295918465743!3d8.981894355094793!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8faca91d07c76249%3A0x9747474e9243e4a!2sColegio%20Jos%C3%A9%20Antonio%20Rem%C3%B3n%20Cantera!5e0!3m2!1ses!2spa!4v1706912440000!5m2!1ses!2spa" 
+        width="100%" 
+        height="350" 
+        style="border:0; border-radius:10px;" 
+        allowfullscreen="" 
+        loading="lazy">
+    </iframe>
+
+        <div class="gallery">
+            <img src="https://www.diaadia.com.pa/sites/default/files/2018-08/colegio_remon_cantera_1.jpg">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ9f5ldQj8Hstmk9HsWCV_8TRRXM_J7vhqhnA&s">
+            <img src="https://www.prensa.com/resizer/v2/GPIK7K2ZPFFWNGV3FO2ADIWBFM.jpg?auth=3bf2ae72f523aa8045ba6c874798bcc30331e6b3bbb01e167b6d42750854c1a0&width=1200">
+        </div>
+    </div>
+
+    <!-- BACHILLERATO EN LETRAS -->
+    <div id="letras" class="tab-content">
+        <h2>Bachillerato en Letras con énfasis en Idiomas</h2>
+
+        <img src="https://www.codigosanluis.com/wp-content/uploads/2021/01/aprender-nuevoidioma.jpg" 
+             style="width:100%;max-width:500px;border-radius:10px;margin:20px auto;display:block;">
+
+        <p>es un programa de educación secundaria que profundiza en el estudio de lenguas (maternas y extranjeras), literatura, historia, filosofía y ciencias sociales, preparando para carreras universitarias en traducción, relaciones internacionales, educación, periodismo, gestión cultural y, en general, cualquier área que requiera fuertes habilidades comunicativas y lingüísticas, ofreciendo un perfil versátil para la universidad y el mundo laboral. </p>
+    </div>
+
+    <!-- BACHILLERATO EN CIENCIAS -->
+    <div id="ciencias" class="tab-content">
+        <h2>Bachillerato en Ciencias</h2>
+
+        <img src="https://www.pucv.cl/pucv/site/artic/20150609/imag/foto_0000000120150609231856.jpg" 
+             style="width:100%;max-width:500px;border-radius:10px;margin:20px auto;display:block;">
+
+        <p>enfocada en la formación en ciencias naturales, matemáticas y tecnología, con el objetivo de desarrollar habilidades analíticas y de pensamiento crítico. Esta modalidad prepara a los estudiantes para continuar estudios universitarios en áreas como salud, ingeniería, ciencia o tecnología, o para ingresar al mercado laboral en campos relacionados. </p>
+    </div>
+
+    <!-- BACHILLERATO EN INFORMÁTICA -->
+    <div id="informatica" class="tab-content">
+        <h2>Bachillerato en Ciencias con énfasis en Informática</h2>
+
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTe3ypxnukxdGTxVtayGzrDSq1FG5R35jN_Uw&s" 
+             style="width:100%;max-width:500px;border-radius:10px;margin:20px auto;display:block;">
+
+        <p>combina una sólida base científica (matemáticas, física) con habilidades tecnológicas y de computación, preparando a los estudiantes para carreras universitarias en Ingeniería Informática, Ciencias de la Computación, Robótica, o áreas afines, y desarrollando competencias en programación, redes, bases de datos y ciberseguridad. Se enfoca en el uso práctico de la tecnología para resolver problemas y potenciar el aprendizaje, incluyendo temas como desarrollo de software, gestión de sistemas y análisis de datos. </p>
+    </div>
+
+    <!-- BACHILLERATO EN EDUCACIÓN FÍSICA -->
+    <div id="fisica" class="tab-content">
+        <h2>Bachillerato en Educación Física</h2>
+
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRchDbIvLgoHgFAwM3GTt8UEWgXlkSbzxJzMQ&s" 
+             style="width:100%;max-width:500px;border-radius:10px;margin:20px auto;display:block;">
+
+        <p>prepara a los estudiantes en cultura física, deporte, salud y recreación, desarrollando habilidades motrices y socioafectivas para la vida, con opciones para continuar en estudios superiores de licenciatura en Ciencias del Deporte, Educación Física o áreas relacionadas, preparando para trabajos en enseñanza, entrenamiento y gestión deportiva. </p>
+    </div>
+
+    <div class="legend">
+        <strong>El Colegio José Antonio Remón Cantera</strong> fue creado por el Decreto n.o 140 de 5 de marzo de 1971, firmado por el presidente Demetrio Basilio Lakas, como un Primer Ciclo de educación secundaria, cuya matrícula inicial la conformaron los estudiantes de Premedia de los colegios del área, que únicamente impartirían clases a nivel de Educación Media.
+    </div>
+
+</section>
+
+<footer>
+    Copyright © 2025 Colegio José Antonio Remón Cantera.
+</footer>
+
+</div>
+
+<script>
+function mostrarPestania(id, btn) {
+    document.querySelectorAll(".tab-content").forEach(t => t.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+
+    document.querySelectorAll(".menu-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+}
+
+function toggleSubmenu() {
+    const submenu = document.getElementById("submenuBachiller");
+    submenu.style.display = submenu.style.display === "block" ? "none" : "block";
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Futuro</title>
+
+  <!-- Fuente Orbitron -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron&display=swap" rel="stylesheet">
+
+  <style>
+    /* RESET + FUENTE */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Orbitron", "Trebuchet MS", sans-serif;
+    }
+
+    body {
+      background: #050505;
+      color: #ffffff;
+      line-height: 1.6;
+      cursor: crosshair;
+      padding: 20px;
+    }
+
+    /* Scroll */
+    body::-webkit-scrollbar {
+      width: 10px;
+    }
+    body::-webkit-scrollbar-thumb {
+      background: linear-gradient(#00ffff, #8a2be2);
+      border-radius: 10px;
+    }
+
+    /* HEADER GLITCH */
+    header {
+      background: linear-gradient(90deg, #001f2f, #00ffff, #8a2be2);
+      padding: 35px;
+      text-align: center;
+      box-shadow: 0 0 25px #00ffff;
+      margin-bottom: 30px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .glitch {
+      font-size: 2.2rem;
+      position: relative;
+      color: #ffffff;
+      text-transform: uppercase;
+    }
+
+    .glitch::before,
+    .glitch::after {
+      content: attr(data-text);
+      position: absolute;
+      left: 0;
+      width: 100%;
+      background: transparent;
+      overflow: hidden;
+    }
+
+    .glitch::before {
+      top: -2px;
+      text-shadow: -2px 0 #00ffff;
+      animation: glitchTop 1.5s infinite linear alternate-reverse;
+    }
+
+    .glitch::after {
+      top: 2px;
+      text-shadow: -2px 0 #8a2be2;
+      animation: glitchBottom 1.2s infinite linear alternate-reverse;
+    }
+
+    @keyframes glitchTop {
+      0% { clip-path: inset(0 0 80% 0); }
+      50% { clip-path: inset(0 0 20% 0); }
+      100% { clip-path: inset(0 0 60% 0); }
+    }
+
+    @keyframes glitchBottom {
+      0% { clip-path: inset(40% 0 0 0); }
+      50% { clip-path: inset(70% 0 0 0); }
+      100% { clip-path: inset(30% 0 0 0); }
+    }
+
+    .era {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 20px;
+      border-radius: 10px;
+      max-width: 800px;
+      margin: auto;
+      text-align: center;
+    }
+
+    img {
+      width: 100%;
+      margin-top: 15px;
+      border-radius: 10px;
+    }
+
+    a {
+      color: #00ffff;
+      display: block;
+      margin: 25px auto;
+      text-align: center;
+      font-weight: bold;
+      font-size: 18px;
+      text-decoration: none;
+    }
+
+    a:hover {
+      color: #8a2be2;
+    }
+  </style>
+</head>
+
+<body>
+
+  <a href="index.html">⬅ Volver al Inicio</a>
+
+  <header>
+    <h1 class="glitch" data-text="Futuro de los Videojuegos">
+      Futuro de los Videojuegos
+    </h1>
+  </header>
+
+  <div class="era">
+    <p>Realidad virtual avanzada, IA, hologramas y experiencias inmersivas definen lo que viene.</p>
+    <img src="https://5115875.fs1.hubspotusercontent-na1.net/hubfs/5115875/Blog/Blog_Articulos/Blog_Art%C3%ADculos/Blog_Articulos_2021_Febrero/Blog_Art%C3%ADculos_2021_Febrero_Art16_RV/Blog_Art%C3%ADculos_2021_Febrero_Art16_RV_nuevo/Realidad-Virtual.jpg" alt="Futuro videojuegos">
+  </div>
+
+</body>
+</html>
